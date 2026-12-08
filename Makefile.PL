@@ -11,6 +11,7 @@ my %WriteMakefileArgs = (
     ABSTRACT_FROM    => 'lib/VAPID.pm',
     LICENSE          => 'artistic_2',
     MIN_PERL_VERSION => '5.006',
+    macro => { TARFLAGS   => "--format=ustar -c -v -f" },
     CONFIGURE_REQUIRES => {
         'ExtUtils::MakeMaker' => '0',
     },
@@ -23,6 +24,9 @@ my %WriteMakefileArgs = (
 	'URI' => '1.76',
 	'MIME::Base64' => '3.16',
 	'Import::Export' => '1.00',
+	'HTTP::Request' => '0',
+	'LWP::UserAgent' => '0',
+	'JSON' => '0',
     },
     dist  => { COMPRESS => 'gzip -9f', SUFFIX => 'gz', },
     clean => { FILES => 'VAPID-*' },
